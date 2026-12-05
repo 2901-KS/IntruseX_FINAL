@@ -1,0 +1,36 @@
+{
+  "method": "nonparametric cluster bootstrap; resample run/episode clusters with replacement",
+  "cluster_count": 10,
+  "window_count": 6116,
+  "replicates": 2000,
+  "seed": 42,
+  "point_estimates": {
+    "accuracy": 0.8481033355134074,
+    "macro_f1": 0.8175606458528865,
+    "balanced_accuracy": 0.8185025907740291,
+    "S1_recall": 0.19135802469135801
+  },
+  "confidence_intervals_95": {
+    "accuracy": {
+      "lower_95": 0.8153376720718815,
+      "upper_95": 0.8824037761919564
+    },
+    "macro_f1": {
+      "lower_95": 0.7999908084505466,
+      "upper_95": 0.8349593227301687
+    },
+    "balanced_accuracy": {
+      "lower_95": 0.8049187186133956,
+      "upper_95": 0.8329169823638376
+    },
+    "S1_recall": {
+      "lower_95": 0.1275635782996456,
+      "upper_95": 0.26803873712494397
+    }
+  },
+  "caveats": [
+    "Only two runs (8 and 9) are represented; episode clusters are nested within runs.",
+    "This interval quantifies variation across observed run/episode clusters, not across independently sampled networks.",
+    "With few clusters, percentile intervals can be unstable; interpret as exploratory uncertainty, not population-level guarantees."
+  ]
+}

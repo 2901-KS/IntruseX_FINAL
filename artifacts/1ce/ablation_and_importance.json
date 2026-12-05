@@ -1,0 +1,107 @@
+{
+  "logistic_regression_full_signature_test_f1": 0.8061224489795918,
+  "leave_one_feature_out": [
+    {
+      "removed_feature": "NFD",
+      "test_f1_without_feature": 0.8055442315532002,
+      "delta_vs_all_features": 0.0005782174263916362
+    },
+    {
+      "removed_feature": "DSPI",
+      "test_f1_without_feature": 0.8110996916752312,
+      "delta_vs_all_features": -0.004977242695639372
+    },
+    {
+      "removed_feature": "FTER",
+      "test_f1_without_feature": 0.806781045751634,
+      "delta_vs_all_features": -0.0006585967720421637
+    },
+    {
+      "removed_feature": "SRLD",
+      "test_f1_without_feature": 0.8135942327497425,
+      "delta_vs_all_features": -0.007471783770150675
+    },
+    {
+      "removed_feature": "IDTI",
+      "test_f1_without_feature": 0.8059579677616813,
+      "delta_vs_all_features": 0.00016448121791057257
+    },
+    {
+      "removed_feature": "MSB",
+      "test_f1_without_feature": 0.8059579677616813,
+      "delta_vs_all_features": 0.00016448121791057257
+    },
+    {
+      "removed_feature": "MLTD",
+      "test_f1_without_feature": 0.8066952439273322,
+      "delta_vs_all_features": -0.0005727949477403182
+    },
+    {
+      "removed_feature": "FSMI",
+      "test_f1_without_feature": 0.8031687995124924,
+      "delta_vs_all_features": 0.0029536494670994173
+    },
+    {
+      "removed_feature": "CFDI",
+      "test_f1_without_feature": 0.804887983706721,
+      "delta_vs_all_features": 0.001234465272870855
+    },
+    {
+      "removed_feature": "CDDI",
+      "test_f1_without_feature": 0.809924133688743,
+      "delta_vs_all_features": -0.0038016847091512096
+    }
+  ],
+  "selected_model_permutation_importance": [
+    {
+      "feature": "NFD",
+      "mean_f1_decrease": 0.6381477991215846,
+      "std": 0.0037035294668328464
+    },
+    {
+      "feature": "SRLD",
+      "mean_f1_decrease": 0.08536356424367346,
+      "std": 0.0019666497412055167
+    },
+    {
+      "feature": "DSPI",
+      "mean_f1_decrease": 0.0003203851794125005,
+      "std": 0.00047579163468345844
+    },
+    {
+      "feature": "IDTI",
+      "mean_f1_decrease": 4.919540813341783e-05,
+      "std": 0.00011205486790023201
+    },
+    {
+      "feature": "FSMI",
+      "mean_f1_decrease": 4.9185093541126435e-05,
+      "std": 0.00026306033380890697
+    },
+    {
+      "feature": "MSB",
+      "mean_f1_decrease": -5.75010012248874e-05,
+      "std": 8.131869578226771e-05
+    },
+    {
+      "feature": "CDDI",
+      "mean_f1_decrease": -0.00016456744444881544,
+      "std": 0.00010329488388635453
+    },
+    {
+      "feature": "MLTD",
+      "mean_f1_decrease": -0.0002629529116050892,
+      "std": 0.00011614280279976381
+    },
+    {
+      "feature": "CFDI",
+      "mean_f1_decrease": -0.00032050210643859894,
+      "std": 0.00017194611765776222
+    },
+    {
+      "feature": "FTER",
+      "mean_f1_decrease": -0.00032889217015652505,
+      "std": 0.0002588209589150671
+    }
+  ]
+}

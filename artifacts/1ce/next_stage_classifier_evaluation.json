@@ -1,0 +1,201 @@
+{
+  "selected_model": "ExtraTrees",
+  "selection_metric": "validation_transition_only_macro_f1",
+  "history": 16,
+  "stride": 8,
+  "features": [
+    "NFD",
+    "DSPI",
+    "FTER",
+    "SRLD",
+    "IDTI",
+    "MSB",
+    "MLTD",
+    "FSMI",
+    "CFDI",
+    "CDDI"
+  ],
+  "validation_candidates": {
+    "ExtraTrees": {
+      "accuracy": 0.6235476374903176,
+      "macro_f1": 0.43276843970366274,
+      "balanced_accuracy": 0.3914626713433977,
+      "transition_only_count": 156,
+      "transition_only_accuracy": 0.15384615384615385,
+      "transition_only_macro_f1": 0.10440991815554983,
+      "transition_only_confusion_matrix": [
+        [
+          18,
+          0,
+          4,
+          1,
+          7
+        ],
+        [
+          26,
+          1,
+          4,
+          4,
+          1
+        ],
+        [
+          21,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          25,
+          1,
+          4,
+          0,
+          3
+        ],
+        [
+          22,
+          0,
+          1,
+          6,
+          4
+        ]
+      ]
+    },
+    "RandomForest": {
+      "accuracy": 0.6212238574748257,
+      "macro_f1": 0.414672189522807,
+      "balanced_accuracy": 0.38039404173993807,
+      "transition_only_count": 156,
+      "transition_only_accuracy": 0.14102564102564102,
+      "transition_only_macro_f1": 0.0904015992361857,
+      "transition_only_confusion_matrix": [
+        [
+          17,
+          0,
+          5,
+          1,
+          7
+        ],
+        [
+          27,
+          0,
+          4,
+          4,
+          1
+        ],
+        [
+          20,
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          27,
+          0,
+          4,
+          0,
+          2
+        ],
+        [
+          23,
+          0,
+          0,
+          6,
+          4
+        ]
+      ]
+    },
+    "HistGradientBoosting": {
+      "accuracy": 0.6250968241673122,
+      "macro_f1": 0.4268223248280254,
+      "balanced_accuracy": 0.39569106445471236,
+      "transition_only_count": 156,
+      "transition_only_accuracy": 0.15384615384615385,
+      "transition_only_macro_f1": 0.10240627285396917,
+      "transition_only_confusion_matrix": [
+        [
+          18,
+          0,
+          4,
+          2,
+          6
+        ],
+        [
+          28,
+          0,
+          3,
+          4,
+          1
+        ],
+        [
+          21,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          26,
+          0,
+          2,
+          1,
+          4
+        ],
+        [
+          22,
+          0,
+          0,
+          7,
+          4
+        ]
+      ]
+    }
+  },
+  "test": {
+    "accuracy": 0.6079632465543645,
+    "macro_f1": 0.419307697641643,
+    "balanced_accuracy": 0.3812862520481224,
+    "transition_only_count": 357,
+    "transition_only_accuracy": 0.24649859943977592,
+    "transition_only_macro_f1": 0.13731425806897507,
+    "transition_only_confusion_matrix": [
+      [
+        73,
+        3,
+        11,
+        7,
+        11
+      ],
+      [
+        58,
+        0,
+        9,
+        8,
+        3
+      ],
+      [
+        48,
+        0,
+        1,
+        6,
+        2
+      ],
+      [
+        39,
+        0,
+        4,
+        0,
+        2
+      ],
+      [
+        48,
+        0,
+        2,
+        8,
+        14
+      ]
+    ]
+  },
+  "interpretation": "Predicts the next observed row stage, not a guaranteed future transition time. Transition-only metrics exclude persistence rows."
+}

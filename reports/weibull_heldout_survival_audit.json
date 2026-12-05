@@ -1,0 +1,161 @@
+{
+  "status": "heldout_censoring_aware_diagnostic",
+  "train_runs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "test_runs": [
+    8,
+    9
+  ],
+  "fit_source": "completed training-run stage sojourns only",
+  "test_censoring": "last observed stage segment in each node/episode is right-censored",
+  "fits": {
+    "0": {
+      "shape": 1.252383832650555,
+      "scale": 21.35080682100302,
+      "n_completed_train": 294
+    },
+    "1": {
+      "shape": 1.7606890260481087,
+      "scale": 26.880885626711624,
+      "n_completed_train": 216
+    },
+    "2": {
+      "shape": 1.9866356564430911,
+      "scale": 44.48660122052863,
+      "n_completed_train": 225
+    },
+    "3": {
+      "shape": 2.2872652597885694,
+      "scale": 34.58055784835938,
+      "n_completed_train": 231
+    },
+    "4": {
+      "shape": 2.3446768876531525,
+      "scale": 23.593107935130565,
+      "n_completed_train": 204
+    }
+  },
+  "stages": {
+    "S0": {
+      "test_segments": 141,
+      "events": 105,
+      "right_censored": 36,
+      "censored_log_likelihood_per_segment": -8.458388631120819,
+      "survival_calibration_points": [
+        {
+          "horizon_seconds": 13.099999999999966,
+          "predicted_survival": 0.5813543384190186,
+          "kaplan_meier_survival": 0.7855076521089959
+        },
+        {
+          "horizon_seconds": 22.200000000000045,
+          "predicted_survival": 0.3499170767105523,
+          "kaplan_meier_survival": 0.5236717680726638
+        },
+        {
+          "horizon_seconds": 44.40000000000009,
+          "predicted_survival": 0.08195331227868445,
+          "kaplan_meier_survival": 0.2674466529799675
+        }
+      ]
+    },
+    "S1": {
+      "test_segments": 84,
+      "events": 84,
+      "right_censored": 0,
+      "censored_log_likelihood_per_segment": -4.261159234573542,
+      "survival_calibration_points": [
+        {
+          "horizon_seconds": 18.699999999999932,
+          "predicted_survival": 0.5898708128185604,
+          "kaplan_meier_survival": 0.7500000000000001
+        },
+        {
+          "horizon_seconds": 26.2,
+          "predicted_survival": 0.38449182558094436,
+          "kaplan_meier_survival": 0.47619047619047633
+        },
+        {
+          "horizon_seconds": 30.625000000000057,
+          "predicted_survival": 0.2841958675070323,
+          "kaplan_meier_survival": 0.2500000000000001
+        }
+      ]
+    },
+    "S2": {
+      "test_segments": 66,
+      "events": 66,
+      "right_censored": 0,
+      "censored_log_likelihood_per_segment": -4.217199812407307,
+      "survival_calibration_points": [
+        {
+          "horizon_seconds": 29.200000000000273,
+          "predicted_survival": 0.6483904160767526,
+          "kaplan_meier_survival": 0.7272727272727272
+        },
+        {
+          "horizon_seconds": 34.30000000000007,
+          "predicted_survival": 0.5507141763192714,
+          "kaplan_meier_survival": 0.5
+        },
+        {
+          "horizon_seconds": 47.150000000000006,
+          "predicted_survival": 0.3254810061590783,
+          "kaplan_meier_survival": 0.2575757575757576
+        }
+      ]
+    },
+    "S3": {
+      "test_segments": 51,
+      "events": 51,
+      "right_censored": 0,
+      "censored_log_likelihood_per_segment": -4.0426107410200505,
+      "survival_calibration_points": [
+        {
+          "horizon_seconds": 25.199999999999932,
+          "predicted_survival": 0.6157549022266524,
+          "kaplan_meier_survival": 0.7058823529411764
+        },
+        {
+          "horizon_seconds": 30.299999999999955,
+          "predicted_survival": 0.4775174285809534,
+          "kaplan_meier_survival": 0.4901960784313725
+        },
+        {
+          "horizon_seconds": 36.299999999999955,
+          "predicted_survival": 0.32713376906504554,
+          "kaplan_meier_survival": 0.23529411764705885
+        }
+      ]
+    },
+    "S4": {
+      "test_segments": 75,
+      "events": 75,
+      "right_censored": 0,
+      "censored_log_likelihood_per_segment": -3.4566636208431367,
+      "survival_calibration_points": [
+        {
+          "horizon_seconds": 16.19999999999999,
+          "predicted_survival": 0.6608850370244014,
+          "kaplan_meier_survival": 0.7200000000000001
+        },
+        {
+          "horizon_seconds": 21.200000000000273,
+          "predicted_survival": 0.4592317302005259,
+          "kaplan_meier_survival": 0.48000000000000004
+        },
+        {
+          "horizon_seconds": 25.299999999999727,
+          "predicted_survival": 0.3079094927699115,
+          "kaplan_meier_survival": 0.24000000000000005
+        }
+      ]
+    }
+  }
+}

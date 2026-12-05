@@ -1,0 +1,216 @@
+{
+  "source_patched_zip_sha256": "e27ec09765a41bb400a02dcd27f1cc438fa523608478eb36fa24e7be2fc4342d",
+  "embedded_original_last_zip_sha256": "61249569242bde4b19ead95e3aa2ab2176b523e2327e35b483080711cd4c0d54",
+  "embedded_previous_implementation_sha256": "ced53a41ccab08d6a7d9d3cf8d31f308f037b8582fa469aae74491d445543a6d",
+  "dataset_sha256": "f262e75219d180198260009cfc2d2fe2cf2d8b74cd8a4717e5fa4675429a75de",
+  "documented_no_argument_build_command": "python build_new_models.py",
+  "no_argument_build_exit_code": 0,
+  "active_api_artifacts_recreated": [
+    "preprocessing.joblib",
+    "attack_detector.joblib",
+    "stage_detector_improved.joblib",
+    "stage_detector.joblib",
+    "low_rate_intensity_regressor.joblib",
+    "markov_model.json",
+    "metrics.json",
+    "stage_model_comparison.json",
+    "attack_model_comparison.json",
+    "next_stage_classifier.joblib"
+  ],
+  "allowed_transition_count": 16,
+  "stage_selected_model": "ExtraTrees balanced",
+  "stage_test_macro_f1": 0.4932397648765365,
+  "stage_s1_recall": 0.04823151125401929,
+  "pytest": "14 passed in full suite; 2 FastAPI on_event deprecation warnings",
+  "api_smoke_test": "passed (python scripts/smoke_test.py)",
+  "docker_end_to_end": "not run; Docker CLI unavailable",
+  "next_stage_v6": {
+    "sampling": "retain every true transition; subsample persistence windows at stride 8",
+    "validation_transition_count": 156,
+    "test_transition_count": 357,
+    "test_accuracy": 0.6079632465543645,
+    "test_macro_f1": 0.419307697641643,
+    "transition_only_accuracy": 0.24649859943977592,
+    "transition_only_macro_f1": 0.13731425806897507,
+    "status": "experimental; not reliable progression prediction"
+  },
+  "s1_diagnostic": "Training-only marginal S0/S1 separability; standardized mean differences absolute range approximately 0.02\u20130.12",
+  "dataset_validation": "passed; 92,631 rows, 36 columns, exact 10-feature contract and SHA-256 verified",
+  "v7_stage_label_granularity_audit": {
+    "status": "completed_diagnostic",
+    "finding": "network-level stage label is repeated on node-level feature rows; in S1 only G is attacker/attack_label=1 while H and I are honest/attack_label=0",
+    "pooled_experiment": {
+      "status": "superseded_by_validation_selected_stride1_experiment",
+      "earlier_mean_stride8_test_macro_f1": 0.8092955883560743,
+      "earlier_mean_stride8_test_S1_recall": 0.16037735849056603,
+      "production_model_changed": false
+    },
+    "production_model_changed": false,
+    "scripts": [
+      "scripts/audit_stage_label_granularity.py",
+      "scripts/evaluate_network_pooled_stage.py"
+    ],
+    "dataset": "data/raw/dataset_all.csv",
+    "features": [
+      "NFD",
+      "DSPI",
+      "FTER",
+      "SRLD",
+      "IDTI",
+      "MSB",
+      "MLTD",
+      "FSMI",
+      "CFDI",
+      "CDDI"
+    ]
+  },
+  "v7_centralized_pooling_comparison": {
+    "status": "completed_exploratory_not_production",
+    "script": "scripts/evaluate_network_pooled_stage.py",
+    "report": "reports/network_pooled_stage_experiment.json",
+    "aggregation_candidates": [
+      "mean",
+      "median",
+      "max_abs",
+      "max",
+      "min",
+      "attack_sensitive"
+    ],
+    "classifier_candidates": [
+      "ExtraTrees_balanced",
+      "RandomForest_balanced"
+    ],
+    "selection": "run 7 validation macro-F1; tie-break S1 recall then balanced accuracy",
+    "window_stride": 1,
+    "test_runs": [
+      8,
+      9
+    ],
+    "production_model_changed": false,
+    "test_accuracy": 0.8481033355134074,
+    "test_macro_f1": 0.8175606458528865,
+    "test_balanced_accuracy": 0.8185025907740291,
+    "test_S1_recall": 0.19135802469135801,
+    "test_S1_f1": 0.2564102564102564,
+    "test_windows": 6116,
+    "test_evaluated_once_after_validation_selection": true,
+    "test_set_used_for_selection": false
+  },
+  "verification_rerun_2026_12_04": {
+    "pytest": "14 passed; 2 FastAPI on_event deprecation warnings",
+    "api_smoke_test": "passed (python scripts/smoke_test.py)",
+    "dataset_validation": "passed; 92,631 rows, 36 columns, exact 10-feature contract and authoritative SHA-256 verified",
+    "docker_end_to_end": "not run / not verified"
+  },
+  "v7_review_issue_status": {
+    "s1_detection": "open; production per-node recall 4.82%; offline pooled network-timestamp recall 19.14%; evaluation units differ",
+    "transition_forecasting": "open; learned next-observation transition-only macro-F1 13.73% on 357 test transitions; Markov 0.00% is separate baseline",
+    "overlapping_window_uncertainty": "open; run/episode-clustered confidence intervals not yet calculated",
+    "pooled_production_integration": "not promoted; offline experiment only; production API unchanged",
+    "weibull_survival_calibration": "open; held-out calibration and interval coverage not established",
+    "adaptive_threshold_calibration": "open; independently verified feedback and false alerts per hour not established",
+    "validated_explainability": "open; local counterfactuals are not SHAP or causal explanations",
+    "low_rate_ground_truth": "open; independent packet-level ground truth unavailable",
+    "docker_compose_end_to_end": "open; not verified",
+    "test_count_discrepancy": "reviewed; V7 14 tests pass; V8 15-test count is package-specific and includes an additional test in that package"
+  },
+  "research_followup_2026_12_04": {
+    "docker_deployment": "user-managed; Dockerfile, docker-compose.yml, Prometheus and Grafana assets retained; end-to-end execution not claimed",
+    "clustered_uncertainty": {
+      "status": "executed_exploratory_cluster_bootstrap",
+      "prediction_export": "reports/network_pooled_test_predictions.csv",
+      "report": "reports/network_pooled_cluster_bootstrap.json",
+      "method": "nonparametric cluster bootstrap; resample run/episode clusters with replacement",
+      "clusters": 10,
+      "windows": 6116,
+      "replicates": 2000,
+      "seed": 42,
+      "point_estimates": {
+        "accuracy": 0.8481033355134074,
+        "macro_f1": 0.8175606458528865,
+        "balanced_accuracy": 0.8185025907740291,
+        "S1_recall": 0.19135802469135801
+      },
+      "confidence_intervals_95": {
+        "accuracy": {
+          "lower_95": 0.8153376720718815,
+          "upper_95": 0.8824037761919564
+        },
+        "macro_f1": {
+          "lower_95": 0.7999908084505466,
+          "upper_95": 0.8349593227301687
+        },
+        "balanced_accuracy": {
+          "lower_95": 0.8049187186133956,
+          "upper_95": 0.8329169823638376
+        },
+        "S1_recall": {
+          "lower_95": 0.1275635782996456,
+          "upper_95": 0.26803873712494397
+        }
+      },
+      "caveat": "only two held-out runs represented; episode clusters nested within runs; intervals exploratory"
+    },
+    "weibull_survival": {
+      "status": "heldout_diagnostic_executed",
+      "script": "scripts/evaluate_weibull_survival.py",
+      "report": "reports/weibull_heldout_survival_audit.json",
+      "train_runs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "test_runs": [
+        8,
+        9
+      ],
+      "method": "training-only completed-sojourn Weibull fits; test final node/episode segments right-censored; censored log-likelihood and Kaplan-Meier comparison",
+      "interpretation": "first diagnostic only; stage-dependent calibration deviations observed; not claimed calibrated"
+    },
+    "adaptive_thresholds": "open; feedback endpoint accepts caller-reported correctness and no independent adjudication source is present",
+    "false_alerts_per_hour": "open; requires timestamped operational alert stream and independently verified benign exposure intervals",
+    "low_rate_ground_truth": "open; independent packet-level trace/counter ground truth absent; r_mal remains proxy",
+    "explainability": "docs corrected; active single-feature median-replacement deltas are descriptive counterfactual sensitivities, not SHAP or causal explanations; validation remains open",
+    "s1_detection": "open; no new classifier promotion or unsupported improvement claim",
+    "transition_forecasting": "open; current reported transition-only macro-F1 remains 13.73%"
+  },
+  "verification_followup": {
+    "pytest": "14 passed; 2 FastAPI on_event deprecation warnings",
+    "python_compileall": "passed",
+    "api_smoke_test": "passed",
+    "dataset_validation": "passed; 92,631 rows, 36 columns, exact 10-feature contract and authoritative SHA-256",
+    "pooled_evaluation": "reproduced; max_abs + balanced RandomForest; test accuracy 0.8481033, macro-F1 0.8175606, balanced accuracy 0.8185026, S1 recall 0.1913580; 6,116 windows",
+    "cluster_bootstrap": "2,000 replicates; 10 run/episode clusters; report generated",
+    "weibull_survival_audit": "executed; report generated; diagnostic only",
+    "docker_end_to_end": "not run; user-managed local execution"
+  },
+  "final_integration_update": {
+    "active_markov_primary": true,
+    "markov_formula": "p_next = p_current @ T",
+    "markov_runtime_checks": [
+      "5x5 shape",
+      "finite non-negative values",
+      "non-empty rows",
+      "row normalization",
+      "zero probability outside allowed transitions"
+    ],
+    "xai": {
+      "shap": "SHAP TreeExplainer endpoint executed successfully",
+      "lime": "LIME-compatible local surrogate executed successfully; official lime package declared and used when installed",
+      "endpoint": "POST /explain",
+      "scope": "attack probability only; on demand, not batch hot path"
+    },
+    "persona_registry": "implemented and integrated into /predict; GET /personas",
+    "trust_manager": "bounded EWMA evidence indicator integrated into /predict; GET /trust; not cryptographic identity trust",
+    "batch_efficiency": "tree estimators n_jobs=1; per-row counterfactual inference removed from hot path",
+    "tests": "21 passed expected in this build",
+    "docker_end_to_end": "not run in build environment; not claimed verified",
+    "known_caveats": [
+      "dataset stage taxonomy differs from capstone report lifecycle wording; no silent relabeling",
+      "batch dashboard consumes CSV; Mininet/Ryu source retained as archived reference, not live Compose telemetry"
+    ]
+  }
+}

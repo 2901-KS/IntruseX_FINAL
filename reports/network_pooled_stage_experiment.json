@@ -1,0 +1,1169 @@
+{
+  "status": "exploratory_not_production",
+  "dataset": "data/raw/dataset_all.csv",
+  "features": [
+    "NFD",
+    "DSPI",
+    "FTER",
+    "SRLD",
+    "IDTI",
+    "MSB",
+    "MLTD",
+    "FSMI",
+    "CFDI",
+    "CDDI"
+  ],
+  "split": {
+    "mode": "grouped_run_holdout",
+    "train_runs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "validation_runs": [
+      7
+    ],
+    "test_runs": [
+      8,
+      9
+    ]
+  },
+  "window": {
+    "history": 16,
+    "stride": 1,
+    "description": "all eligible timestamps; causal windows reset at each run/episode"
+  },
+  "aggregation_methods": [
+    "mean",
+    "median",
+    "max_abs",
+    "max",
+    "min",
+    "attack_sensitive"
+  ],
+  "attacker_sensitive_definition": "select the complete node signature with highest positive-class probability from the frozen training-built ten-feature attack detector; no node metadata is used",
+  "candidate_classifiers": [
+    "ExtraTrees_balanced",
+    "RandomForest_balanced"
+  ],
+  "rows": {
+    "train": {
+      "network_timestamps": 18803,
+      "windows": 18264
+    },
+    "validation": {
+      "network_timestamps": 3168,
+      "windows": 3066
+    },
+    "test": {
+      "network_timestamps": 6289,
+      "windows": null
+    }
+  },
+  "selection": {
+    "criterion": "validation macro-F1; tie-break S1 recall then balanced accuracy",
+    "winner": {
+      "aggregation": "max_abs",
+      "classifier": "RandomForest_balanced",
+      "validation": {
+        "accuracy": 0.8969341161121983,
+        "macro_f1": 0.842161237965904,
+        "balanced_accuracy": 0.8360845135397756,
+        "per_stage": {
+          "S0": {
+            "precision": 0.8853820598006644,
+            "recall": 0.9411418481459682,
+            "f1": 0.9124108416547789,
+            "support": 1699
+          },
+          "S1": {
+            "precision": 0.4294117647058823,
+            "recall": 0.25886524822695034,
+            "f1": 0.3230088495575221,
+            "support": 282
+          },
+          "S2": {
+            "precision": 0.9927007299270073,
+            "recall": 0.9927007299270073,
+            "f1": 0.9927007299270073,
+            "support": 411
+          },
+          "S3": {
+            "precision": 0.9778325123152709,
+            "recall": 0.9949874686716792,
+            "f1": 0.986335403726708,
+            "support": 399
+          },
+          "S4": {
+            "precision": 1.0,
+            "recall": 0.9927272727272727,
+            "f1": 0.9963503649635036,
+            "support": 275
+          }
+        },
+        "confusion_matrix": [
+          [
+            1599,
+            95,
+            0,
+            5,
+            0
+          ],
+          [
+            204,
+            73,
+            3,
+            2,
+            0
+          ],
+          [
+            1,
+            1,
+            408,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            397,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            273
+          ]
+        ]
+      }
+    },
+    "all_candidates": [
+      {
+        "aggregation": "max_abs",
+        "classifier": "RandomForest_balanced",
+        "validation": {
+          "accuracy": 0.8969341161121983,
+          "macro_f1": 0.842161237965904,
+          "balanced_accuracy": 0.8360845135397756,
+          "per_stage": {
+            "S0": {
+              "precision": 0.8853820598006644,
+              "recall": 0.9411418481459682,
+              "f1": 0.9124108416547789,
+              "support": 1699
+            },
+            "S1": {
+              "precision": 0.4294117647058823,
+              "recall": 0.25886524822695034,
+              "f1": 0.3230088495575221,
+              "support": 282
+            },
+            "S2": {
+              "precision": 0.9927007299270073,
+              "recall": 0.9927007299270073,
+              "f1": 0.9927007299270073,
+              "support": 411
+            },
+            "S3": {
+              "precision": 0.9778325123152709,
+              "recall": 0.9949874686716792,
+              "f1": 0.986335403726708,
+              "support": 399
+            },
+            "S4": {
+              "precision": 1.0,
+              "recall": 0.9927272727272727,
+              "f1": 0.9963503649635036,
+              "support": 275
+            }
+          },
+          "confusion_matrix": [
+            [
+              1599,
+              95,
+              0,
+              5,
+              0
+            ],
+            [
+              204,
+              73,
+              3,
+              2,
+              0
+            ],
+            [
+              1,
+              1,
+              408,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              397,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              273
+            ]
+          ]
+        }
+      },
+      {
+        "aggregation": "attack_sensitive",
+        "classifier": "ExtraTrees_balanced",
+        "validation": {
+          "accuracy": 0.8979125896934116,
+          "macro_f1": 0.8404860702509312,
+          "balanced_accuracy": 0.8342796149584316,
+          "per_stage": {
+            "S0": {
+              "precision": 0.8838745184369841,
+              "recall": 0.9452619187757504,
+              "f1": 0.9135381114903299,
+              "support": 1699
+            },
+            "S1": {
+              "precision": 0.44871794871794873,
+              "recall": 0.24822695035460993,
+              "f1": 0.319634703196347,
+              "support": 282
+            },
+            "S2": {
+              "precision": 0.9902912621359223,
+              "recall": 0.9927007299270073,
+              "f1": 0.991494532199271,
+              "support": 411
+            },
+            "S3": {
+              "precision": 0.9705882352941176,
+              "recall": 0.9924812030075187,
+              "f1": 0.9814126394052045,
+              "support": 399
+            },
+            "S4": {
+              "precision": 1.0,
+              "recall": 0.9927272727272727,
+              "f1": 0.9963503649635036,
+              "support": 275
+            }
+          },
+          "confusion_matrix": [
+            [
+              1606,
+              83,
+              1,
+              9,
+              0
+            ],
+            [
+              208,
+              70,
+              3,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              408,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              396,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              273
+            ]
+          ]
+        }
+      },
+      {
+        "aggregation": "attack_sensitive",
+        "classifier": "RandomForest_balanced",
+        "validation": {
+          "accuracy": 0.8946510110893673,
+          "macro_f1": 0.835648037350818,
+          "balanced_accuracy": 0.8297613973199873,
+          "per_stage": {
+            "S0": {
+              "precision": 0.8802197802197802,
+              "recall": 0.9429075927015892,
+              "f1": 0.9104859335038363,
+              "support": 1699
+            },
+            "S1": {
+              "precision": 0.4140127388535032,
+              "recall": 0.23049645390070922,
+              "f1": 0.296127562642369,
+              "support": 282
+            },
+            "S2": {
+              "precision": 0.9951219512195122,
+              "recall": 0.9927007299270073,
+              "f1": 0.9939098660170523,
+              "support": 411
+            },
+            "S3": {
+              "precision": 0.9729064039408867,
+              "recall": 0.9899749373433584,
+              "f1": 0.9813664596273292,
+              "support": 399
+            },
+            "S4": {
+              "precision": 1.0,
+              "recall": 0.9927272727272727,
+              "f1": 0.9963503649635036,
+              "support": 275
+            }
+          },
+          "confusion_matrix": [
+            [
+              1602,
+              90,
+              1,
+              6,
+              0
+            ],
+            [
+              213,
+              65,
+              1,
+              3,
+              0
+            ],
+            [
+              2,
+              0,
+              408,
+              1,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              395,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              273
+            ]
+          ]
+        }
+      },
+      {
+        "aggregation": "max",
+        "classifier": "ExtraTrees_balanced",
+        "validation": {
+          "accuracy": 0.8956294846705806,
+          "macro_f1": 0.832842148378546,
+          "balanced_accuracy": 0.8271570284588716,
+          "per_stage": {
+            "S0": {
+              "precision": 0.8793009284543966,
+              "recall": 0.9476162448499117,
+              "f1": 0.9121813031161473,
+              "support": 1699
+            },
+            "S1": {
+              "precision": 0.410958904109589,
+              "recall": 0.2127659574468085,
+              "f1": 0.2803738317757009,
+              "support": 282
+            },
+            "S2": {
+              "precision": 0.9902912621359223,
+              "recall": 0.9927007299270073,
+              "f1": 0.991494532199271,
+              "support": 411
+            },
+            "S3": {
+              "precision": 0.9777227722772277,
+              "recall": 0.9899749373433584,
+              "f1": 0.9838107098381071,
+              "support": 399
+            },
+            "S4": {
+              "precision": 1.0,
+              "recall": 0.9927272727272727,
+              "f1": 0.9963503649635036,
+              "support": 275
+            }
+          },
+          "confusion_matrix": [
+            [
+              1610,
+              82,
+              1,
+              6,
+              0
+            ],
+            [
+              218,
+              60,
+              3,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              408,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              0,
+              395,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              273
+            ]
+          ]
+        }
+      },
+      {
+        "aggregation": "mean",
+        "classifier": "ExtraTrees_balanced",
+        "validation": {
+          "accuracy": 0.8926940639269406,
+          "macro_f1": 0.8295557424258206,
+          "balanced_accuracy": 0.8253744134511489,
+          "per_stage": {
+            "S0": {
+              "precision": 0.8793198025233132,
+              "recall": 0.9434961742201294,
+              "f1": 0.9102782509937536,
+              "support": 1699
+            },
+            "S1": {
+              "precision": 0.410958904109589,
+              "recall": 0.2127659574468085,
+              "f1": 0.2803738317757009,
+              "support": 282
+            },
+            "S2": {
+              "precision": 0.9830097087378641,
+              "recall": 0.9854014598540146,
+              "f1": 0.9842041312272175,
+              "support": 411
+            },
+            "S3": {
+              "precision": 0.9611650485436893,
+              "recall": 0.9924812030075187,
+              "f1": 0.9765721331689272,
+              "support": 399
+            },
+            "S4": {
+              "precision": 1.0,
+              "recall": 0.9927272727272727,
+              "f1": 0.9963503649635036,
+              "support": 275
+            }
+          },
+          "confusion_matrix": [
+            [
+              1603,
+              82,
+              6,
+              8,
+              0
+            ],
+            [
+              218,
+              60,
+              1,
+              3,
+              0
+            ],
+            [
+              1,
+              1,
+              405,
+              4,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              396,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              273
+            ]
+          ]
+        }
+      },
+      {
+        "aggregation": "mean",
+        "classifier": "RandomForest_balanced",
+        "validation": {
+          "accuracy": 0.898238747553816,
+          "macro_f1": 0.8285264323539682,
+          "balanced_accuracy": 0.8229978287517945,
+          "per_stage": {
+            "S0": {
+              "precision": 0.8752017213555675,
+              "recall": 0.9576221306650972,
+              "f1": 0.9145587408656549,
+              "support": 1699
+            },
+            "S1": {
+              "precision": 0.4482758620689655,
+              "recall": 0.18439716312056736,
+              "f1": 0.2613065326633166,
+              "support": 282
+            },
+            "S2": {
+              "precision": 0.9902676399026764,
+              "recall": 0.9902676399026764,
+              "f1": 0.9902676399026764,
+              "support": 411
+            },
+            "S3": {
+              "precision": 0.9705159705159705,
+              "recall": 0.9899749373433584,
+              "f1": 0.9801488833746899,
+              "support": 399
+            },
+            "S4": {
+              "precision": 1.0,
+              "recall": 0.9927272727272727,
+              "f1": 0.9963503649635036,
+              "support": 275
+            }
+          },
+          "confusion_matrix": [
+            [
+              1627,
+              63,
+              3,
+              6,
+              0
+            ],
+            [
+              226,
+              52,
+              1,
+              3,
+              0
+            ],
+            [
+              2,
+              0,
+              407,
+              2,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              395,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              273
+            ]
+          ]
+        }
+      },
+      {
+        "aggregation": "max_abs",
+        "classifier": "ExtraTrees_balanced",
+        "validation": {
+          "accuracy": 0.8930202217873451,
+          "macro_f1": 0.8277049578918912,
+          "balanced_accuracy": 0.8232577802569676,
+          "per_stage": {
+            "S0": {
+              "precision": 0.8776624795193884,
+              "recall": 0.9458505002942907,
+              "f1": 0.9104815864022663,
+              "support": 1699
+            },
+            "S1": {
+              "precision": 0.3793103448275862,
+              "recall": 0.1950354609929078,
+              "f1": 0.2576112412177986,
+              "support": 282
+            },
+            "S2": {
+              "precision": 0.9902912621359223,
+              "recall": 0.9927007299270073,
+              "f1": 0.991494532199271,
+              "support": 411
+            },
+            "S3": {
+              "precision": 0.9753086419753086,
+              "recall": 0.9899749373433584,
+              "f1": 0.9825870646766169,
+              "support": 399
+            },
+            "S4": {
+              "precision": 1.0,
+              "recall": 0.9927272727272727,
+              "f1": 0.9963503649635036,
+              "support": 275
+            }
+          },
+          "confusion_matrix": [
+            [
+              1607,
+              85,
+              1,
+              6,
+              0
+            ],
+            [
+              222,
+              55,
+              3,
+              2,
+              0
+            ],
+            [
+              1,
+              1,
+              408,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              0,
+              395,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              273
+            ]
+          ]
+        }
+      },
+      {
+        "aggregation": "max",
+        "classifier": "RandomForest_balanced",
+        "validation": {
+          "accuracy": 0.8953033268101761,
+          "macro_f1": 0.8250936573853254,
+          "balanced_accuracy": 0.820149236227112,
+          "per_stage": {
+            "S0": {
+              "precision": 0.8743257820927723,
+              "recall": 0.9540906415538553,
+              "f1": 0.9124683366169434,
+              "support": 1699
+            },
+            "S1": {
+              "precision": 0.3888888888888889,
+              "recall": 0.17375886524822695,
+              "f1": 0.24019607843137256,
+              "support": 282
+            },
+            "S2": {
+              "precision": 0.9951219512195122,
+              "recall": 0.9927007299270073,
+              "f1": 0.9939098660170523,
+              "support": 411
+            },
+            "S3": {
+              "precision": 0.9776674937965261,
+              "recall": 0.9874686716791979,
+              "f1": 0.9825436408977556,
+              "support": 399
+            },
+            "S4": {
+              "precision": 1.0,
+              "recall": 0.9927272727272727,
+              "f1": 0.9963503649635036,
+              "support": 275
+            }
+          },
+          "confusion_matrix": [
+            [
+              1621,
+              73,
+              1,
+              4,
+              0
+            ],
+            [
+              229,
+              49,
+              1,
+              3,
+              0
+            ],
+            [
+              1,
+              1,
+              408,
+              1,
+              0
+            ],
+            [
+              2,
+              3,
+              0,
+              394,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              273
+            ]
+          ]
+        }
+      },
+      {
+        "aggregation": "min",
+        "classifier": "ExtraTrees_balanced",
+        "validation": {
+          "accuracy": 0.6709067188519243,
+          "macro_f1": 0.506685573161706,
+          "balanced_accuracy": 0.5149651079967328,
+          "per_stage": {
+            "S0": {
+              "precision": 0.7146946564885496,
+              "recall": 0.8816951147733961,
+              "f1": 0.789459815546772,
+              "support": 1699
+            },
+            "S1": {
+              "precision": 0.175,
+              "recall": 0.024822695035460994,
+              "f1": 0.043478260869565216,
+              "support": 282
+            },
+            "S2": {
+              "precision": 0.42676767676767674,
+              "recall": 0.41119221411192214,
+              "f1": 0.4188351920693928,
+              "support": 411
+            },
+            "S3": {
+              "precision": 0.5429864253393665,
+              "recall": 0.3007518796992481,
+              "f1": 0.3870967741935484,
+              "support": 399
+            },
+            "S4": {
+              "precision": 0.8402555910543131,
+              "recall": 0.9563636363636364,
+              "f1": 0.8945578231292517,
+              "support": 275
+            }
+          },
+          "confusion_matrix": [
+            [
+              1498,
+              22,
+              121,
+              44,
+              14
+            ],
+            [
+              230,
+              7,
+              30,
+              15,
+              0
+            ],
+            [
+              193,
+              4,
+              169,
+              40,
+              5
+            ],
+            [
+              169,
+              7,
+              72,
+              120,
+              31
+            ],
+            [
+              6,
+              0,
+              4,
+              2,
+              263
+            ]
+          ]
+        }
+      },
+      {
+        "aggregation": "min",
+        "classifier": "RandomForest_balanced",
+        "validation": {
+          "accuracy": 0.6669928245270711,
+          "macro_f1": 0.47366111605464367,
+          "balanced_accuracy": 0.48093765988302783,
+          "per_stage": {
+            "S0": {
+              "precision": 0.6862144420131291,
+              "recall": 0.9228958210712184,
+              "f1": 0.7871485943775101,
+              "support": 1699
+            },
+            "S1": {
+              "precision": 0.16666666666666666,
+              "recall": 0.0035460992907801418,
+              "f1": 0.006944444444444444,
+              "support": 282
+            },
+            "S2": {
+              "precision": 0.3786407766990291,
+              "recall": 0.2846715328467153,
+              "f1": 0.325,
+              "support": 411
+            },
+            "S3": {
+              "precision": 0.61875,
+              "recall": 0.24812030075187969,
+              "f1": 0.3542039355992844,
+              "support": 399
+            },
+            "S4": {
+              "precision": 0.8496732026143791,
+              "recall": 0.9454545454545454,
+              "f1": 0.8950086058519794,
+              "support": 275
+            }
+          },
+          "confusion_matrix": [
+            [
+              1568,
+              5,
+              106,
+              15,
+              5
+            ],
+            [
+              242,
+              1,
+              29,
+              10,
+              0
+            ],
+            [
+              244,
+              0,
+              117,
+              36,
+              14
+            ],
+            [
+              220,
+              0,
+              53,
+              99,
+              27
+            ],
+            [
+              11,
+              0,
+              4,
+              0,
+              260
+            ]
+          ]
+        }
+      },
+      {
+        "aggregation": "median",
+        "classifier": "ExtraTrees_balanced",
+        "validation": {
+          "accuracy": 0.632420091324201,
+          "macro_f1": 0.3995228880220334,
+          "balanced_accuracy": 0.3970088927920648,
+          "per_stage": {
+            "S0": {
+              "precision": 0.7515923566878981,
+              "recall": 0.9028840494408475,
+              "f1": 0.8203208556149733,
+              "support": 1699
+            },
+            "S1": {
+              "precision": 0.23684210526315788,
+              "recall": 0.031914893617021274,
+              "f1": 0.05625,
+              "support": 282
+            },
+            "S2": {
+              "precision": 0.3390119250425894,
+              "recall": 0.48418491484184917,
+              "f1": 0.39879759519038077,
+              "support": 411
+            },
+            "S3": {
+              "precision": 0.4418604651162791,
+              "recall": 0.3333333333333333,
+              "f1": 0.38,
+              "support": 399
+            },
+            "S4": {
+              "precision": 0.6464646464646465,
+              "recall": 0.23272727272727273,
+              "f1": 0.3422459893048128,
+              "support": 275
+            }
+          },
+          "confusion_matrix": [
+            [
+              1534,
+              22,
+              108,
+              20,
+              15
+            ],
+            [
+              223,
+              9,
+              33,
+              16,
+              1
+            ],
+            [
+              135,
+              2,
+              199,
+              71,
+              4
+            ],
+            [
+              94,
+              3,
+              154,
+              133,
+              15
+            ],
+            [
+              55,
+              2,
+              93,
+              61,
+              64
+            ]
+          ]
+        }
+      },
+      {
+        "aggregation": "median",
+        "classifier": "RandomForest_balanced",
+        "validation": {
+          "accuracy": 0.6343770384866275,
+          "macro_f1": 0.3839146723864525,
+          "balanced_accuracy": 0.3748353047331057,
+          "per_stage": {
+            "S0": {
+              "precision": 0.7096342551293487,
+              "recall": 0.9364331959976456,
+              "f1": 0.8074092869829992,
+              "support": 1699
+            },
+            "S1": {
+              "precision": 0.13793103448275862,
+              "recall": 0.014184397163120567,
+              "f1": 0.02572347266881029,
+              "support": 282
+            },
+            "S2": {
+              "precision": 0.34606741573033706,
+              "recall": 0.3746958637469586,
+              "f1": 0.3598130841121495,
+              "support": 411
+            },
+            "S3": {
+              "precision": 0.4931972789115646,
+              "recall": 0.3634085213032581,
+              "f1": 0.4184704184704185,
+              "support": 399
+            },
+            "S4": {
+              "precision": 0.9107142857142857,
+              "recall": 0.18545454545454546,
+              "f1": 0.3081570996978852,
+              "support": 275
+            }
+          },
+          "confusion_matrix": [
+            [
+              1591,
+              12,
+              66,
+              29,
+              1
+            ],
+            [
+              246,
+              4,
+              22,
+              10,
+              0
+            ],
+            [
+              179,
+              7,
+              154,
+              71,
+              0
+            ],
+            [
+              130,
+              1,
+              119,
+              145,
+              4
+            ],
+            [
+              96,
+              5,
+              84,
+              39,
+              51
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "held_out_test_windows": 6116,
+  "held_out_test_once": {
+    "accuracy": 0.8481033355134074,
+    "macro_f1": 0.8175606458528865,
+    "balanced_accuracy": 0.8185025907740291,
+    "per_stage": {
+      "S0": {
+        "precision": 0.8306325143753267,
+        "recall": 0.9243746364165212,
+        "f1": 0.875,
+        "support": 3438
+      },
+      "S1": {
+        "precision": 0.38847117794486213,
+        "recall": 0.19135802469135801,
+        "f1": 0.2564102564102564,
+        "support": 810
+      },
+      "S2": {
+        "precision": 0.991442542787286,
+        "recall": 0.9938725490196079,
+        "f1": 0.99265605875153,
+        "support": 816
+      },
+      "S3": {
+        "precision": 0.9454545454545454,
+        "recall": 0.9867172675521821,
+        "f1": 0.9656453110492108,
+        "support": 527
+      },
+      "S4": {
+        "precision": 1.0,
+        "recall": 0.9961904761904762,
+        "f1": 0.9980916030534351,
+        "support": 525
+      }
+    },
+    "confusion_matrix": [
+      [
+        3178,
+        242,
+        2,
+        16,
+        0
+      ],
+      [
+        639,
+        155,
+        4,
+        12,
+        0
+      ],
+      [
+        3,
+        0,
+        811,
+        2,
+        0
+      ],
+      [
+        4,
+        2,
+        1,
+        520,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        523
+      ]
+    ]
+  },
+  "cluster_bootstrap_predictions": "reports/network_pooled_test_predictions.csv",
+  "production_model_changed": false,
+  "caveats": [
+    "This is a centralized diagnostic experiment only; no pooled model is wired into the live API.",
+    "The attacker-sensitive selector is learned from the training-built attack detector and uses only the ten canonical signature values.",
+    "Test runs 8-9 are not used for aggregation/model selection and are scored once after the validation winner is fixed.",
+    "Windows overlap at stride 1, so observations are temporally dependent; metrics are descriptive and should be supplemented with run/episode clustered uncertainty estimates.",
+    "No node_role, attack_label, network_stage, run metadata, or other metadata is a model input."
+  ]
+}

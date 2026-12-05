@@ -1,0 +1,57 @@
+services:
+  database:
+    image: postgres:16-alpine
+    container_name: intrusex-dataset-db
+    environment:
+      POSTGRES_DB: intrusex
+      POSTGRES_USER: intrusex
+      POSTGRES_PASSWORD: intrusex-local-db
+    volumes:
+      - dataset_db:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U intrusex -d intrusex"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  batch:
+    build: .
+    container_name: intrusex-dataset-batch
+    profiles: ["ingestion"]
+    command: ["python", "ingestion/batch_ingest.py"]
+    environment:
+      DATABASE_URL: postgresql://intrusex:intrusex-local-db@database:5432/intrusex
+      INTRUSEX_DEVICE: cpu
+      INTRUSEX_PREPROCESSOR: artifacts/1ce/preprocessing.joblib
+      INTRUSEX_ATTACK_MODEL: artifacts/1ce/attack_detector.joblib
+      INTRUSEX_STAGE_MODEL: artifacts/1ce/stage_detector_improved.joblib
+      INTRUSEX_LOW_RATE_MODEL: artifacts/1ce/low_rate_intensity_regressor.joblib
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: "no"
+
+  grafana:
+    image: grafana/grafana:12.1.1
+    container_name: intrusex-dataset-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: intrusex-admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  dataset_db:
+  grafana_data:

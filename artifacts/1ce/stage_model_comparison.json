@@ -1,0 +1,99 @@
+{
+  "selected_model": "ExtraTrees balanced",
+  "validation_macro_f1": 0.5072445782077921,
+  "temperature": 0.6801603367076322,
+  "test_accuracy": 0.6656521739130434,
+  "test_macro_f1": 0.4932397648765365,
+  "test_balanced_accuracy": 0.4293541138190805,
+  "classes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "per_class": {
+    "S0": {
+      "precision": 0.631578947368421,
+      "recall": 0.9767441860465116,
+      "f1": 0.7671232876712328,
+      "support": 1290
+    },
+    "S1": {
+      "precision": 0.3488372093023256,
+      "recall": 0.04823151125401929,
+      "f1": 0.0847457627118644,
+      "support": 311
+    },
+    "S2": {
+      "precision": 0.9903846153846154,
+      "recall": 0.3301282051282051,
+      "f1": 0.4951923076923077,
+      "support": 312
+    },
+    "S3": {
+      "precision": 0.9285714285714286,
+      "recall": 0.3333333333333333,
+      "f1": 0.49056603773584906,
+      "support": 195
+    },
+    "S4": {
+      "precision": 1.0,
+      "recall": 0.4583333333333333,
+      "f1": 0.6285714285714286,
+      "support": 192
+    }
+  },
+  "confusion_matrix": [
+    [
+      1260,
+      28,
+      0,
+      2,
+      0
+    ],
+    [
+      293,
+      15,
+      0,
+      3,
+      0
+    ],
+    [
+      209,
+      0,
+      103,
+      0,
+      0
+    ],
+    [
+      129,
+      0,
+      1,
+      65,
+      0
+    ],
+    [
+      104,
+      0,
+      0,
+      0,
+      88
+    ]
+  ],
+  "candidate_validation_scores": {
+    "RF balanced": {
+      "macro_f1": 0.495075599918243,
+      "balanced_accuracy": 0.43300354309953776
+    },
+    "ExtraTrees balanced": {
+      "macro_f1": 0.5072445782077921,
+      "balanced_accuracy": 0.4410981156595192
+    },
+    "HistGradient": {
+      "macro_f1": 0.49531614437568283,
+      "balanced_accuracy": 0.44293219071438206
+    }
+  },
+  "note": "S1 remains weak and is reported without masking."
+}

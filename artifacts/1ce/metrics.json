@@ -1,0 +1,793 @@
+{
+  "dataset": {
+    "file": "dataset_all.csv",
+    "sha256": "f262e75219d180198260009cfc2d2fe2cf2d8b74cd8a4717e5fa4675429a75de",
+    "rows": 92631,
+    "columns": 37,
+    "usable_rows": 84485,
+    "transition_rows_T": 8146,
+    "runs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "nodes": [
+      "G",
+      "H",
+      "I"
+    ],
+    "episodes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "attack_label_counts": {
+      "0": 77352,
+      "1": 15279
+    },
+    "stage_counts": {
+      "S0": 46789,
+      "S2": 12603,
+      "S3": 9978,
+      "S1": 8420,
+      "T": 8146,
+      "S4": 6695
+    }
+  },
+  "split": {
+    "mode": "grouped_run_holdout",
+    "train_runs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "validation_runs": [
+      7
+    ],
+    "test_runs": [
+      8,
+      9
+    ]
+  },
+  "features": [
+    "NFD",
+    "DSPI",
+    "FTER",
+    "SRLD",
+    "IDTI",
+    "MSB",
+    "MLTD",
+    "FSMI",
+    "CFDI",
+    "CDDI"
+  ],
+  "attack_detection": {
+    "models": {
+      "Logistic Regression": {
+        "accuracy": 0.9494922643415387,
+        "precision": 0.9281015037593985,
+        "recall": 0.7124819624819625,
+        "f1": 0.8061224489795918,
+        "balanced_accuracy": 0.8514707623721155,
+        "mcc": 0.7866481463955323,
+        "roc_auc": 0.8929667603983249,
+        "pr_auc": 0.8154794185011107,
+        "confusion_matrix": [
+          [
+            15884,
+            153
+          ],
+          [
+            797,
+            1975
+          ]
+        ],
+        "n": 18809
+      },
+      "Random Forest": {
+        "accuracy": 0.9552341963953427,
+        "precision": 0.9815369261477046,
+        "recall": 0.7095959595959596,
+        "f1": 0.8237018425460636,
+        "balanced_accuracy": 0.853644397457143,
+        "mcc": 0.8126187493644218,
+        "roc_auc": 0.8953351448908597,
+        "pr_auc": 0.8150764160865235,
+        "confusion_matrix": [
+          [
+            16000,
+            37
+          ],
+          [
+            805,
+            1967
+          ]
+        ],
+        "n": 18809
+      },
+      "Extra Trees": {
+        "accuracy": 0.9553936945079483,
+        "precision": 0.9815645241654211,
+        "recall": 0.7106782106782107,
+        "f1": 0.8244402594685081,
+        "balanced_accuracy": 0.8541855229982686,
+        "mcc": 0.8133262749397757,
+        "roc_auc": 0.8996272351248344,
+        "pr_auc": 0.8200444136901308,
+        "confusion_matrix": [
+          [
+            16000,
+            37
+          ],
+          [
+            802,
+            1970
+          ]
+        ],
+        "n": 18809
+      },
+      "Histogram Gradient Boosting": {
+        "accuracy": 0.9553405284704131,
+        "precision": 0.9820359281437125,
+        "recall": 0.70995670995671,
+        "f1": 0.8241206030150754,
+        "balanced_accuracy": 0.8538559505386218,
+        "mcc": 0.8131048648005256,
+        "roc_auc": 0.9102449638241867,
+        "pr_auc": 0.8274238847765952,
+        "confusion_matrix": [
+          [
+            16001,
+            36
+          ],
+          [
+            804,
+            1968
+          ]
+        ],
+        "n": 18809
+      },
+      "selected_model": "Random Forest",
+      "selected_model_validation_f1": 0.8853354134165367,
+      "selected_model_test_calibrated": {
+        "accuracy": 0.9552873624328779,
+        "precision": 0.9825087456271864,
+        "recall": 0.7092352092352092,
+        "f1": 0.8238005447307772,
+        "balanced_accuracy": 0.8535263780789752,
+        "mcc": 0.8128837335928759,
+        "roc_auc": 0.8953351448908597,
+        "pr_auc": 0.8150764160865235,
+        "confusion_matrix": [
+          [
+            16002,
+            35
+          ],
+          [
+            806,
+            1966
+          ]
+        ],
+        "n": 18809
+      },
+      "selected_threshold": 0.5249999999999999
+    },
+    "validation_f1_by_model": {
+      "Logistic Regression": 0.8624338624338624,
+      "Random Forest": 0.8853354134165367,
+      "Extra Trees": 0.8850798597584729,
+      "Histogram Gradient Boosting": 0.8840296759078485
+    },
+    "selected_model": "Random Forest",
+    "threshold": 0.5249999999999999
+  },
+  "stage_detection": {
+    "selected_model": "ExtraTrees balanced",
+    "validation_macro_f1": 0.5072445782077921,
+    "temperature": 0.6801603367076322,
+    "test_accuracy": 0.6656521739130434,
+    "test_macro_f1": 0.4932397648765365,
+    "test_balanced_accuracy": 0.4293541138190805,
+    "classes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "per_class": {
+      "S0": {
+        "precision": 0.631578947368421,
+        "recall": 0.9767441860465116,
+        "f1": 0.7671232876712328,
+        "support": 1290
+      },
+      "S1": {
+        "precision": 0.3488372093023256,
+        "recall": 0.04823151125401929,
+        "f1": 0.0847457627118644,
+        "support": 311
+      },
+      "S2": {
+        "precision": 0.9903846153846154,
+        "recall": 0.3301282051282051,
+        "f1": 0.4951923076923077,
+        "support": 312
+      },
+      "S3": {
+        "precision": 0.9285714285714286,
+        "recall": 0.3333333333333333,
+        "f1": 0.49056603773584906,
+        "support": 195
+      },
+      "S4": {
+        "precision": 1.0,
+        "recall": 0.4583333333333333,
+        "f1": 0.6285714285714286,
+        "support": 192
+      }
+    },
+    "confusion_matrix": [
+      [
+        1260,
+        28,
+        0,
+        2,
+        0
+      ],
+      [
+        293,
+        15,
+        0,
+        3,
+        0
+      ],
+      [
+        209,
+        0,
+        103,
+        0,
+        0
+      ],
+      [
+        129,
+        0,
+        1,
+        65,
+        0
+      ],
+      [
+        104,
+        0,
+        0,
+        0,
+        88
+      ]
+    ],
+    "candidate_validation_scores": {
+      "RF balanced": {
+        "macro_f1": 0.495075599918243,
+        "balanced_accuracy": 0.43300354309953776
+      },
+      "ExtraTrees balanced": {
+        "macro_f1": 0.5072445782077921,
+        "balanced_accuracy": 0.4410981156595192
+      },
+      "HistGradient": {
+        "macro_f1": 0.49531614437568283,
+        "balanced_accuracy": 0.44293219071438206
+      }
+    },
+    "note": "S1 remains weak and is reported without masking."
+  },
+  "markov": {
+    "transition_matrix": [
+      [
+        0.9973310766827236,
+        0.0026689233172763963,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.015233513730206455,
+        0.9749448787332131,
+        0.009821607536580478,
+        0.0,
+        0.0
+      ],
+      [
+        0.008064516129032258,
+        0.00391705069124424,
+        0.9816820276497696,
+        0.006336405529953917,
+        0.0
+      ],
+      [
+        0.012080727686185332,
+        0.0,
+        0.007816941444002273,
+        0.9752700397953382,
+        0.004832291074474133
+      ],
+      [
+        0.015481373971940009,
+        0.0,
+        0.0,
+        0.010401548137397194,
+        0.9741170778906628
+      ]
+    ],
+    "duration_seconds": {
+      "0": {
+        "median": 24.199999999999818,
+        "mean": 24.817687074829955,
+        "n": 294
+      },
+      "1": {
+        "median": 23.199999999999818,
+        "mean": 28.487499999999986,
+        "n": 216
+      },
+      "2": {
+        "median": 38.399999999999864,
+        "mean": 44.01155555555557,
+        "n": 225
+      },
+      "3": {
+        "median": 33.19999999999982,
+        "mean": 35.518614718614714,
+        "n": 231
+      },
+      "4": {
+        "median": 24.200000000000273,
+        "mean": 25.849019607843132,
+        "n": 204
+      }
+    },
+    "duration_weibull": {
+      "0": {
+        "shape": 1.8413637440030435,
+        "scale": 27.943093463619608,
+        "n": 294,
+        "mean": 24.82412818265906
+      },
+      "1": {
+        "shape": 2.0612024984440893,
+        "scale": 32.33956640473487,
+        "n": 216,
+        "mean": 28.64763648827712
+      },
+      "2": {
+        "shape": 2.213409066662569,
+        "scale": 49.86778670864357,
+        "n": 225,
+        "mean": 44.16514659078776
+      },
+      "3": {
+        "shape": 2.6320767605259596,
+        "scale": 39.85748739012917,
+        "n": 231,
+        "mean": 35.415067273051996
+      },
+      "4": {
+        "shape": 2.8307539656612724,
+        "scale": 28.925084487457458,
+        "n": 204,
+        "mean": 25.767198386654652
+      }
+    },
+    "allowed_transitions": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "transition_counts": [
+      [
+        30642,
+        82,
+        0,
+        0,
+        0
+      ],
+      [
+        76,
+        4864,
+        49,
+        0,
+        0
+      ],
+      [
+        70,
+        34,
+        8521,
+        55,
+        0
+      ],
+      [
+        85,
+        0,
+        55,
+        6862,
+        34
+      ],
+      [
+        64,
+        0,
+        0,
+        43,
+        4027
+      ]
+    ]
+  },
+  "low_rate_verification": {
+    "target": "r_mal",
+    "features": [
+      "NFD",
+      "DSPI",
+      "FTER",
+      "SRLD",
+      "IDTI",
+      "MSB",
+      "MLTD",
+      "FSMI",
+      "CFDI",
+      "CDDI"
+    ],
+    "target_is_not_an_input": true,
+    "test_mae": 0.0011861755479466156,
+    "test_r2": 0.9999114940109574,
+    "test_n": 2772,
+    "low_rate_ceiling": 0.05,
+    "ceiling_source": "PDF illustrative ceiling; configurable and must be validated against attack-generation design",
+    "test_predicted_low_rate_fraction": 0.3005050505050505
+  },
+  "feature_importance": [
+    {
+      "feature": "NFD",
+      "importance": 0.2649985868890016
+    },
+    {
+      "feature": "SRLD",
+      "importance": 0.20290915125091494
+    },
+    {
+      "feature": "FTER",
+      "importance": 0.1459093023278157
+    },
+    {
+      "feature": "CDDI",
+      "importance": 0.10619557940993136
+    },
+    {
+      "feature": "DSPI",
+      "importance": 0.08013466655036285
+    },
+    {
+      "feature": "IDTI",
+      "importance": 0.06781955686035518
+    },
+    {
+      "feature": "FSMI",
+      "importance": 0.036186387545181976
+    },
+    {
+      "feature": "MSB",
+      "importance": 0.03614641359829758
+    },
+    {
+      "feature": "CFDI",
+      "importance": 0.03204062351042652
+    },
+    {
+      "feature": "MLTD",
+      "importance": 0.027659732057712435
+    }
+  ],
+  "methodology": {
+    "preprocessing": "median imputation and StandardScaler fit on training runs only",
+    "split": "entire run IDs held out; train 1-6, validation 7, test 8-9",
+    "stage": "S0-S4 only; T transition boundaries excluded",
+    "low_rate": "r_mal used only as regression target for separate intensity model, never as an input feature",
+    "generalization": "unseen-run holdout; results should be reported with this split"
+  },
+  "next_stage_evaluation": {
+    "evaluation_unit": "next observed row within same run/node/episode (not next distinct stage)",
+    "test_observations": 18773,
+    "observed_transition_rows": 381,
+    "median_prediction_horizon_seconds": 1.0,
+    "markov": {
+      "accuracy": 0.9797048953283972,
+      "macro_f1": 0.9705688840161905,
+      "log_loss": 0.12383460891568096,
+      "per_class": {
+        "S0": {
+          "precision": 0.9899684723416452,
+          "recall": 0.9899684723416452,
+          "f1": 0.9899684723416452,
+          "support": 10467
+        },
+        "S1": {
+          "precision": 0.9663596315578694,
+          "recall": 0.9663596315578694,
+          "f1": 0.9663596315578694,
+          "support": 2497
+        },
+        "S2": {
+          "precision": 0.9741379310344828,
+          "recall": 0.9741379310344828,
+          "f1": 0.9741379310344828,
+          "support": 2552
+        },
+        "S3": {
+          "precision": 0.9691656590084643,
+          "recall": 0.9691656590084643,
+          "f1": 0.9691656590084643,
+          "support": 1654
+        },
+        "S4": {
+          "precision": 0.9532127261384903,
+          "recall": 0.9532127261384903,
+          "f1": 0.9532127261384903,
+          "support": 1603
+        }
+      },
+      "transition_only_accuracy": 0.0,
+      "transition_only_macro_f1": 0.0,
+      "transition_only_per_class": {
+        "S0": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 105
+        },
+        "S1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 84
+        },
+        "S2": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 66
+        },
+        "S3": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 51
+        },
+        "S4": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 75
+        }
+      },
+      "allowed_transition_count": 16
+    },
+    "feature_weighted_semimarkov": {
+      "accuracy": 0.17775528684813297,
+      "macro_f1": 0.2127989489602736,
+      "log_loss": null,
+      "per_class": {
+        "S0": {
+          "precision": 0.31319234642497484,
+          "recall": 0.08913728862138148,
+          "f1": 0.13877733154841587,
+          "support": 10467
+        },
+        "S1": {
+          "precision": 0.1536740022379709,
+          "recall": 0.32999599519423306,
+          "f1": 0.2096958900623489,
+          "support": 2497
+        },
+        "S2": {
+          "precision": 0.1961220597584234,
+          "recall": 0.24177115987460815,
+          "f1": 0.21656721656721656,
+          "support": 2552
+        },
+        "S3": {
+          "precision": 0.020825372564004584,
+          "recall": 0.06590084643288996,
+          "f1": 0.03164924506387921,
+          "support": 1654
+        },
+        "S4": {
+          "precision": 0.4161793372319688,
+          "recall": 0.5327510917030568,
+          "f1": 0.4673050615595075,
+          "support": 1603
+        }
+      },
+      "transition_only_accuracy": 0.30183727034120733,
+      "transition_only_macro_f1": 0.30069797528047687,
+      "transition_only_per_class": {
+        "S0": {
+          "precision": 0.3181818181818182,
+          "recall": 0.2,
+          "f1": 0.24561403508771928,
+          "support": 105
+        },
+        "S1": {
+          "precision": 0.31,
+          "recall": 0.36904761904761907,
+          "f1": 0.33695652173913043,
+          "support": 84
+        },
+        "S2": {
+          "precision": 0.29850746268656714,
+          "recall": 0.30303030303030304,
+          "f1": 0.3007518796992481,
+          "support": 66
+        },
+        "S3": {
+          "precision": 0.14634146341463414,
+          "recall": 0.23529411764705882,
+          "f1": 0.18045112781954886,
+          "support": 51
+        },
+        "S4": {
+          "precision": 0.4696969696969697,
+          "recall": 0.41333333333333333,
+          "f1": 0.4397163120567376,
+          "support": 75
+        }
+      }
+    },
+    "limitations": [
+      "High one-step accuracy is dominated by stage persistence; transition-only scores are the meaningful stress test.",
+      "Lead time is the observed interval to the next sample, not a prediction of time-to-transition.",
+      "Feature-weighted semi-Markov baseline is exploratory and does not outperform persistence-heavy Markov for the next observed row."
+    ],
+    "transition_graph": {
+      "allowed_edge_count": 16,
+      "allowed_edges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "disallowed_edge_count": 9,
+      "note": "Production session validation uses this explicit domain-constrained graph."
+    }
+  }
+}

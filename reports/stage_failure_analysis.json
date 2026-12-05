@@ -1,0 +1,202 @@
+{
+  "dataset": "data/raw/dataset_all.csv",
+  "features": [
+    "NFD",
+    "DSPI",
+    "FTER",
+    "SRLD",
+    "IDTI",
+    "MSB",
+    "MLTD",
+    "FSMI",
+    "CFDI",
+    "CDDI"
+  ],
+  "split": {
+    "mode": "grouped_run_holdout",
+    "train_runs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "validation_runs": [
+      7
+    ],
+    "test_runs": [
+      8,
+      9
+    ]
+  },
+  "training_rows": {
+    "S0": 31049,
+    "S1": 5079
+  },
+  "s0_s1_feature_separability_training_only": {
+    "NFD": {
+      "S0_mean": 0.003749513543109279,
+      "S1_mean": 0.004470793660169324,
+      "S0_median": 0.0,
+      "S1_median": 0.0,
+      "standardized_mean_difference": 0.06825965860383545,
+      "ks_statistic": 0.023867018471035673,
+      "ks_pvalue": 0.013622221802194386,
+      "n_S0": 31049,
+      "n_S1": 5079
+    },
+    "DSPI": {
+      "S0_mean": -0.0007238944249412221,
+      "S1_mean": 0.0062872498523331355,
+      "S0_median": -0.023457,
+      "S1_median": -0.023184,
+      "standardized_mean_difference": 0.10271502251931076,
+      "ks_statistic": 0.04103577276575909,
+      "ks_pvalue": 7.991393816860976e-07,
+      "n_S0": 31049,
+      "n_S1": 5079
+    },
+    "FTER": {
+      "S0_mean": 0.19063768440207413,
+      "S1_mean": 0.19468058318566647,
+      "S0_median": 0.190359,
+      "S1_median": 0.193654,
+      "standardized_mean_difference": 0.08925610598495341,
+      "ks_statistic": 0.03434003240284708,
+      "ks_pvalue": 6.594592695842412e-05,
+      "n_S0": 31049,
+      "n_S1": 5079
+    },
+    "SRLD": {
+      "S0_mean": 0.017073279976810848,
+      "S1_mean": 0.018167505414451664,
+      "S0_median": 0.01542,
+      "S1_median": 0.014931,
+      "standardized_mean_difference": 0.055487044520305284,
+      "ks_statistic": 0.040617561666384194,
+      "ks_pvalue": 1.0772162987406008e-06,
+      "n_S0": 31049,
+      "n_S1": 5079
+    },
+    "IDTI": {
+      "S0_mean": 0.9925433039215686,
+      "S1_mean": 1.0309400166336633,
+      "S0_median": 0.9687300000000001,
+      "S1_median": 0.997209,
+      "standardized_mean_difference": 0.11900788934692953,
+      "ks_statistic": 0.04709856377145305,
+      "ks_pvalue": 8.383714453484884e-09,
+      "n_S0": 30804,
+      "n_S1": 5050
+    },
+    "MSB": {
+      "S0_mean": 0.7014604428161938,
+      "S1_mean": 0.7375962079149438,
+      "S0_median": 0.657697,
+      "S1_median": 0.69141,
+      "standardized_mean_difference": 0.12174589430757468,
+      "ks_statistic": 0.05657550062930139,
+      "ks_pvalue": 1.384108862564695e-12,
+      "n_S0": 31049,
+      "n_S1": 5079
+    },
+    "MLTD": {
+      "S0_mean": 0.0005361856420496634,
+      "S1_mean": 0.0005492512305571963,
+      "S0_median": 0.000452,
+      "S1_median": 0.000465,
+      "standardized_mean_difference": 0.030688635329899662,
+      "ks_statistic": 0.025992303979804537,
+      "ks_pvalue": 0.005392444090505537,
+      "n_S0": 31049,
+      "n_S1": 5079
+    },
+    "FSMI": {
+      "S0_mean": 0.008517515475538664,
+      "S1_mean": 0.008378528450482377,
+      "S0_median": 0.007245,
+      "S1_median": 0.006892,
+      "standardized_mean_difference": -0.020858920039558713,
+      "ks_statistic": 0.027905012110150784,
+      "ks_pvalue": 0.002189128045755662,
+      "n_S0": 31049,
+      "n_S1": 5079
+    },
+    "CFDI": {
+      "S0_mean": 0.31067841170408067,
+      "S1_mean": 0.3010613053750738,
+      "S0_median": 0.300601,
+      "S1_median": 0.288933,
+      "standardized_mean_difference": -0.07449646707236443,
+      "ks_statistic": 0.0384033719770383,
+      "ks_pvalue": 4.974413134475354e-06,
+      "n_S0": 31049,
+      "n_S1": 5079
+    },
+    "CDDI": {
+      "S0_mean": 0.2749551634513189,
+      "S1_mean": 0.259408444772593,
+      "S0_median": 0.201531,
+      "S1_median": 0.193693,
+      "standardized_mean_difference": -0.06386844060721576,
+      "ks_statistic": 0.029243368796018743,
+      "ks_pvalue": 0.0011215240235706685,
+      "n_S0": 31049,
+      "n_S1": 5079
+    }
+  },
+  "interpretation": [
+    "S1/S0 overlap is assessed feature-by-feature on training runs only; univariate separation does not establish multivariate impossibility.",
+    "The held-out test confusion matrix is reported as a frozen baseline and is not used for feature selection.",
+    "If S1 and S0 overlap strongly across all ten features, reliable separation may require better labels, additional temporal/context evidence, or revised stage definitions; do not fabricate samples or alter the test set."
+  ],
+  "heldout_test_baseline": {
+    "macro_f1": 0.4932397648765365,
+    "balanced_accuracy": 0.4293541138190805,
+    "S1": {
+      "precision": 0.3488372093023256,
+      "recall": 0.04823151125401929,
+      "f1": 0.0847457627118644,
+      "support": 311
+    },
+    "confusion_matrix": [
+      [
+        1260,
+        28,
+        0,
+        2,
+        0
+      ],
+      [
+        293,
+        15,
+        0,
+        3,
+        0
+      ],
+      [
+        209,
+        0,
+        103,
+        0,
+        0
+      ],
+      [
+        129,
+        0,
+        1,
+        65,
+        0
+      ],
+      [
+        104,
+        0,
+        0,
+        0,
+        88
+      ]
+    ],
+    "S1_to_S0_count": 293
+  }
+}

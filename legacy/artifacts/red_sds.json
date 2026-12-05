@@ -1,0 +1,172 @@
+{
+  "model": "RED-SDS",
+  "features": [
+    "CFSI",
+    "FTER",
+    "DSPI",
+    "SRLD",
+    "IDTI",
+    "MSB",
+    "BMC",
+    "RFBI",
+    "CSP",
+    "BCPE",
+    "SRH",
+    "TEP",
+    "FRM",
+    "MLTD"
+  ],
+  "stage_labels": {
+    "0": "S0 Normal / No Fault",
+    "1": "S1 Route Attraction",
+    "2": "S2 Stealth Suppression",
+    "3": "S3 Intermittent Blackhole",
+    "4": "S4 Dominant Blackhole"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 42.97983351813422,
+      "val_accuracy": 0.008547008547008548,
+      "val_macro_f1": 0.005633802816901409,
+      "val_balanced_accuracy": 0.1,
+      "val_next_stage_accuracy": 0.28205128205128205,
+      "val_n_test_windows": 117
+    },
+    {
+      "epoch": 2,
+      "train_loss": 12.156285926623221,
+      "val_accuracy": 0.5641025641025641,
+      "val_macro_f1": 0.19379731379731382,
+      "val_balanced_accuracy": 0.28703976435935197,
+      "val_next_stage_accuracy": 0.358974358974359,
+      "val_n_test_windows": 117
+    },
+    {
+      "epoch": 3,
+      "train_loss": 6.706282201587644,
+      "val_accuracy": 0.8632478632478633,
+      "val_macro_f1": 0.33553846153846156,
+      "val_balanced_accuracy": 0.45714285714285713,
+      "val_next_stage_accuracy": 0.3076923076923077,
+      "val_n_test_windows": 117
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.791415613125532,
+      "val_accuracy": 0.8717948717948718,
+      "val_macro_f1": 0.3758181818181818,
+      "val_balanced_accuracy": 0.48571428571428577,
+      "val_next_stage_accuracy": 0.23076923076923078,
+      "val_n_test_windows": 117
+    },
+    {
+      "epoch": 5,
+      "train_loss": 3.9225549600063228,
+      "val_accuracy": 0.8888888888888888,
+      "val_macro_f1": 0.44249084249084253,
+      "val_balanced_accuracy": 0.5958762886597938,
+      "val_next_stage_accuracy": 0.20512820512820512,
+      "val_n_test_windows": 117
+    },
+    {
+      "epoch": 6,
+      "train_loss": 3.461804018672715,
+      "val_accuracy": 0.8803418803418803,
+      "val_macro_f1": 0.4478632478632479,
+      "val_balanced_accuracy": 0.5587334315169367,
+      "val_next_stage_accuracy": 0.20512820512820512,
+      "val_n_test_windows": 117
+    },
+    {
+      "epoch": 7,
+      "train_loss": 3.2037964576329943,
+      "val_accuracy": 0.8803418803418803,
+      "val_macro_f1": 0.4892540504975738,
+      "val_balanced_accuracy": 0.6117525773195875,
+      "val_next_stage_accuracy": 0.1282051282051282,
+      "val_n_test_windows": 117
+    },
+    {
+      "epoch": 8,
+      "train_loss": 2.94518490163689,
+      "val_accuracy": 0.8974358974358975,
+      "val_macro_f1": 0.5613735649700294,
+      "val_balanced_accuracy": 0.6517525773195876,
+      "val_next_stage_accuracy": 0.20512820512820512,
+      "val_n_test_windows": 117
+    }
+  ],
+  "test": {
+    "accuracy": 0.7863247863247863,
+    "macro_f1": 0.3555229716520039,
+    "balanced_accuracy": 0.45740142210730445,
+    "next_stage_accuracy": 0.3888888888888889,
+    "confusion_matrix": [
+      [
+        85,
+        1,
+        5,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        8,
+        1,
+        6,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "n_test_windows": 117
+  },
+  "split": {
+    "train_ids": [
+      [
+        "run",
+        1,
+        "train",
+        835.1
+      ]
+    ],
+    "val_ids": [
+      [
+        "run",
+        1,
+        "val",
+        835.1,
+        1012.6
+      ]
+    ],
+    "test_ids": [
+      [
+        "run",
+        1,
+        "test",
+        1012.6
+      ]
+    ],
+    "mode": "chronological_single_run"
+  }
+}

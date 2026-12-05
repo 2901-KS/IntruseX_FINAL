@@ -1,0 +1,17 @@
+apiVersion: 1
+datasources:
+  - name: IntruSex Dataset PostgreSQL
+    uid: intrusex-pg
+    type: postgres
+    access: proxy
+    url: database:5432
+    user: intrusex
+    database: intrusex
+    isDefault: true
+    editable: false
+    secureJsonData:
+      password: intrusex-local-db
+    jsonData:
+      postgresVersion: 1600
+      sslmode: disable
+      timescaledb: false

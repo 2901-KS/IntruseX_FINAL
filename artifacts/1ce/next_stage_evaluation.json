@@ -1,0 +1,225 @@
+{
+  "evaluation_unit": "next observed row within same run/node/episode (not next distinct stage)",
+  "test_observations": 18773,
+  "observed_transition_rows": 381,
+  "median_prediction_horizon_seconds": 1.0,
+  "markov": {
+    "accuracy": 0.9797048953283972,
+    "macro_f1": 0.9705688840161905,
+    "log_loss": 0.12383460891568096,
+    "per_class": {
+      "S0": {
+        "precision": 0.9899684723416452,
+        "recall": 0.9899684723416452,
+        "f1": 0.9899684723416452,
+        "support": 10467
+      },
+      "S1": {
+        "precision": 0.9663596315578694,
+        "recall": 0.9663596315578694,
+        "f1": 0.9663596315578694,
+        "support": 2497
+      },
+      "S2": {
+        "precision": 0.9741379310344828,
+        "recall": 0.9741379310344828,
+        "f1": 0.9741379310344828,
+        "support": 2552
+      },
+      "S3": {
+        "precision": 0.9691656590084643,
+        "recall": 0.9691656590084643,
+        "f1": 0.9691656590084643,
+        "support": 1654
+      },
+      "S4": {
+        "precision": 0.9532127261384903,
+        "recall": 0.9532127261384903,
+        "f1": 0.9532127261384903,
+        "support": 1603
+      }
+    },
+    "transition_only_accuracy": 0.0,
+    "transition_only_macro_f1": 0.0,
+    "transition_only_per_class": {
+      "S0": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 105
+      },
+      "S1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 84
+      },
+      "S2": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 66
+      },
+      "S3": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 51
+      },
+      "S4": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 75
+      }
+    },
+    "allowed_transition_count": 16
+  },
+  "feature_weighted_semimarkov": {
+    "accuracy": 0.17775528684813297,
+    "macro_f1": 0.2127989489602736,
+    "log_loss": null,
+    "per_class": {
+      "S0": {
+        "precision": 0.31319234642497484,
+        "recall": 0.08913728862138148,
+        "f1": 0.13877733154841587,
+        "support": 10467
+      },
+      "S1": {
+        "precision": 0.1536740022379709,
+        "recall": 0.32999599519423306,
+        "f1": 0.2096958900623489,
+        "support": 2497
+      },
+      "S2": {
+        "precision": 0.1961220597584234,
+        "recall": 0.24177115987460815,
+        "f1": 0.21656721656721656,
+        "support": 2552
+      },
+      "S3": {
+        "precision": 0.020825372564004584,
+        "recall": 0.06590084643288996,
+        "f1": 0.03164924506387921,
+        "support": 1654
+      },
+      "S4": {
+        "precision": 0.4161793372319688,
+        "recall": 0.5327510917030568,
+        "f1": 0.4673050615595075,
+        "support": 1603
+      }
+    },
+    "transition_only_accuracy": 0.30183727034120733,
+    "transition_only_macro_f1": 0.30069797528047687,
+    "transition_only_per_class": {
+      "S0": {
+        "precision": 0.3181818181818182,
+        "recall": 0.2,
+        "f1": 0.24561403508771928,
+        "support": 105
+      },
+      "S1": {
+        "precision": 0.31,
+        "recall": 0.36904761904761907,
+        "f1": 0.33695652173913043,
+        "support": 84
+      },
+      "S2": {
+        "precision": 0.29850746268656714,
+        "recall": 0.30303030303030304,
+        "f1": 0.3007518796992481,
+        "support": 66
+      },
+      "S3": {
+        "precision": 0.14634146341463414,
+        "recall": 0.23529411764705882,
+        "f1": 0.18045112781954886,
+        "support": 51
+      },
+      "S4": {
+        "precision": 0.4696969696969697,
+        "recall": 0.41333333333333333,
+        "f1": 0.4397163120567376,
+        "support": 75
+      }
+    }
+  },
+  "limitations": [
+    "High one-step accuracy is dominated by stage persistence; transition-only scores are the meaningful stress test.",
+    "Lead time is the observed interval to the next sample, not a prediction of time-to-transition.",
+    "Feature-weighted semi-Markov baseline is exploratory and does not outperform persistence-heavy Markov for the next observed row."
+  ],
+  "transition_graph": {
+    "allowed_edge_count": 16,
+    "allowed_edges": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "disallowed_edge_count": 9,
+    "note": "Production session validation uses this explicit domain-constrained graph."
+  }
+}

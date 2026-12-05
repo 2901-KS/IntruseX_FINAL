@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: IntruSex Dataset
+    orgId: 1
+    folder: IntruSex-BH
+    type: file
+    disableDeletion: true
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
