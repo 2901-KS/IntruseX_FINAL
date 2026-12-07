@@ -1,0 +1,41 @@
+{
+  "run_id": "1",
+  "wall_start": "2026-08-29 20:30:29",
+  "seed": 1001,
+  "rate": 73.0,
+  "base_loss": 0.03,
+  "warmup": 140.0,
+  "roll_sec": 8.0,
+  "min_pkts": 40,
+  "interval": 1.0,
+  "source_sha256": {
+    "ryu_blackhole.py": "273715bfffe98244121b181515e8bb0e7ed767582a1e9601bbcc56049922fde8",
+    "feature_extractor.py": "89147f6ff0a09b84c0cf170233fbb35725da8ee5ece2b1ac47ee3c4c4aabeb1a",
+    "dataset_collector.py": "26d0fefd06703e3b403777be8520d5f33260b751f4ac8c230f2075ae46637caa",
+    "run_experiment.py": "98becbd507f95f870582adbdf6de38c938b12365fcfeb3a9879f24f1a737d6f8",
+    "gen_traffic.py": "fb719cad5dd2266b7f516194c145ef7d30e7bf2c302063f82fface3b085052c7"
+  },
+  "cddi_model": {
+    "H": {
+      "kind": "lin",
+      "coef": [
+        -0.42484756303398125,
+        0.030422958628194798
+      ]
+    },
+    "G": {
+      "kind": "lin",
+      "coef": [
+        0.545412715232172,
+        0.028660420386344223
+      ]
+    },
+    "I": {
+      "kind": "lin",
+      "coef": [
+        2.395019734888351,
+        0.028595687662027254
+      ]
+    }
+  }
+}
